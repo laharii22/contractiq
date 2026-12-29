@@ -160,3 +160,42 @@ These are potential inconsistencies for review. The rules cannot resolve
 precedence, definitions or exceptions elsewhere in a document. They do not
 convert currencies or time units. Segmentation errors and unsupported
 wording can hide conflicts. An empty list only means no rule matched.
+
+## Local hybrid retrieval and targeted questions
+
+BM25 keyword search runs with the base dependencies. For semantic and
+hybrid search install `.venv/bin/python -m pip install -r requirements-retrieval.txt`.
+Download [tokenizer.json](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer.json)
+and [model.onnx](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/onnx/model.onnx)
+into `.venv/models/minilm/`. Inference uses the local CPU. No automatic
+downloads occur. Run with `PYTHONPATH=src` and the existing virtual environment.
+
+```python
+from contractiq.pipeline import index_pdf, answer_question
+
+index = index_pdf("data/samples/sample_contract.pdf")
+question = "How much notice is needed to terminate the agreement?"
+for hit in index.search(question, mode="hybrid", k=3):
+    print(hit.clause.clause_id, hit.clause.page_numbers, hit.score)
+
+# Optional paid Claude call. Sends the question and selected clauses.
+# result = answer_question(index, question, k=3)
+# print(result.answer)  # result.context contains the actual retrieved hits
+```
+
+- `keyword` uses BM25 with k1=1.5 and b=0.75.
+- `semantic` uses mean-pooled all-MiniLM-L6-v2 embeddings and cosine similarity.
+  Only the first 256 wordpieces including special tokens are embedded.
+- `hybrid` sums 1/(60 + rank) across positive-scoring lists before taking
+  the top k. Ties use document order. Scores are relative within a mode,
+  not confidence estimates. Clause vectors are cached in memory per index.
+
+In a four-question sample check, hybrid search ranked payment (C0003),
+liability (C0005), renewal (C0006) and termination (C0004) first for their
+respective questions. C0007 tied C0004 for termination. For “Does the
+agreement extend automatically?” semantic search alone ranked C0007 above
+C0006. This small check does not establish performance on other contracts.
+
+Retrieval may omit important exceptions or return weak matches. Check model
+citations against the returned context. No automated answer verification is
+performed. Keep `analyse_pdf` and `detect_pdf_risks` as full-document baselines.
