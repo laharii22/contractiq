@@ -91,12 +91,12 @@ manually.
 
 - The application currently works with PDFs containing readable text.
 - Scanned PDF support has not been added yet.
-- Risk detection accuracy is unmeasured. Inconsistency checking is not implemented.
+- Risk detection accuracy is unmeasured.
 - AI-generated summaries may contain mistakes and should not be treated as legal advice.
 
 # Next Steps
 
-Evaluate risk findings against labelled contracts and add inconsistency checks.
+Evaluate risk findings against labelled contracts and evaluate inconsistency rules on more contract formats.
 
 ## PDF clauses and source references
 
@@ -128,3 +128,35 @@ Segmentation uses line-leading numbering, section headings and blank-line
 paragraph breaks. A page break alone does not end a clause. Fragmented
 word-per-line layouts rely on explicit numbering. Unusual headings,
 headers, footers and multi-column layouts may cause incorrect boundaries.
+
+## Potential cross-clause inconsistencies
+
+Run the deterministic checks locally with `src` on the Python path.
+This entry point makes no AI requests.
+
+```python
+from contractiq.pipeline import detect_pdf_inconsistencies
+
+for item in detect_pdf_inconsistencies("data/samples/sample_contract.pdf"):
+    print(item.category, item.explanation)
+    for clause in (item.first, item.second):
+        print(clause.clause_id, clause.page_numbers)
+        # clause.text contains the original evidence, including PDF line breaks.
+```
+
+The sample produces one potential termination notice inconsistency on page 1.
+C0004 allows either party to terminate with 30 days of written notice.
+C0007 requires at least 60 days from the client. The client falls under
+both provisions. C0006 concerns non-renewal and is compared separately.
+
+The rules recognise selected English forms of termination notice, payment
+deadlines, automatic renewal (including term lengths and opt-out notice)
+and liability caps. They compare like units, party roles and recognised
+obligations and triggers. Unsupported qualifications and multi-sentence
+provisions are skipped conservatively. You can also pass segmented clauses
+directly to `contractiq.inconsistencies.detect_inconsistencies`.
+
+These are potential inconsistencies for review. The rules cannot resolve
+precedence, definitions or exceptions elsewhere in a document. They do not
+convert currencies or time units. Segmentation errors and unsupported
+wording can hide conflicts. An empty list only means no rule matched.
