@@ -53,13 +53,47 @@ Run the automated tests:
 powershell:
 python -m pytest -v
 
+## Structured risk detection
+
+With src on the Python path, call `contractiq.risks.detect_risks(text)` or
+`contractiq.pipeline.detect_pdf_risks(pdf_path)`. Each sends the full text
+to Anthropic in a separate paid request. The existing summary functions
+remain available independently.
+
+Each RiskReport contains a risks list covering payment, liability, termination,
+automatic renewal, confidentiality and indemnity. Each finding includes an
+exact quote, explanation, recommendation and severity. Low means minor burden,
+medium means material but bounded impact, and high means potentially severe
+exposure or immediate loss of essential rights.
+
+Check `report.status` before interpreting `report.risks`. Only findings with
+verified evidence appear in that list.
+
+- `complete` means every quote matched, including when the model proposed
+  zero findings. This does not establish that the contract is risk-free.
+- `partial` means some quotes matched and others were rejected.
+- `failed` means all proposed findings were rejected. No conclusion about
+  the absence of risk can be drawn.
+
+Each item in `report.rejected_findings` records the one-based finding number
+and reason. Its unverified `.finding` is available for explicit inspection
+and excluded from default serialization. Avoid logging serialized reports
+because verified findings contain contract text.
+
+Malformed, truncated or schema-invalid responses raise `RiskResponseError`.
+Plain JSON and a single fenced JSON
+block are accepted. Quotes must match consecutive whitespace-delimited words
+including punctuation, allowing only whitespace and straight/curly apostrophe
+differences. Returned evidence retains the source formatting. Review its relevance and severity
+manually.
+
 # Current Limitations
 
 - The application currently works with PDFs containing readable text.
 - Scanned PDF support has not been added yet.
-- Contract risk detection and inconsistency checking are still under development.
+- Risk detection accuracy is unmeasured. Inconsistency checking is not implemented.
 - AI-generated summaries may contain mistakes and should not be treated as legal advice.
 
 # Next Steps
 
-The next stage is to improve contract processing, identify individual clauses and develop features to detect potentially risky terms and inconsistencies.
+Evaluate risk findings against labelled contracts and add inconsistency checks.

@@ -15,13 +15,10 @@ from anthropic import (
 # It helps in finding the main ContractIQ project folder
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-# Loads environment variables from the project's .env file
-load_dotenv(PROJECT_ROOT / ".env")
-
-
 def create_client() -> Anthropic:
     """Create an authenticated Anthropic API client."""
 
+    load_dotenv(PROJECT_ROOT / ".env")
     api_key = os.getenv("ANTHROPIC_API_KEY")
 
     if not api_key:
@@ -34,18 +31,21 @@ def create_client() -> Anthropic:
 def send_test_message(prompt: str) -> str:
     """Send a prompt to Claude and return its text response."""
 
+    return request_message(prompt, max_tokens=100).content[0].text
+
+
+def request_message(prompt: str, *, max_tokens: int, system: str | None = None):
     client = create_client()
 
     try:
-        response = client.messages.create(
+        return client.messages.create(
             model="claude-haiku-4-5-20251001",
-            max_tokens=100,
+            max_tokens=max_tokens,
+            **({"system": system} if system else {}),
             messages=[
                 {"role": "user", "content": prompt}
             ]
         )
-
-        return response.content[0].text
 
     except AuthenticationError as error:
         raise RuntimeError("Invalid Anthropic API key.") from error
