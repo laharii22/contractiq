@@ -4,6 +4,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
+from contractiq.extract import Page
 from contractiq.pipeline import detect_pdf_risks
 from contractiq.risks import RiskResponseError, detect_risks
 
@@ -46,7 +47,7 @@ def test_supported_fields(api, category, severity):
 
 
 def test_pdf_without_findings(api):
-    with patch("contractiq.pipeline.extract_text_from_pdf", return_value=QUOTE):
+    with patch("contractiq.pipeline.extract_pages", return_value=[Page(1, QUOTE, 0)]):
         report = detect_pdf_risks("example.pdf")
     assert report.status == "complete"
     assert report.risks == report.rejected_findings == []
