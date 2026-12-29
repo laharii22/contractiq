@@ -1,0 +1,2137 @@
+{
+  "k": 3,
+  "retrieval": {
+    "keyword": {
+      "precision_at_k": 0.3,
+      "recall_at_k": 0.8,
+      "mrr": 0.7770833333333333,
+      "mean_ms": 0.017827075,
+      "median_ms": 0.015708
+    },
+    "semantic": {
+      "precision_at_k": 0.3833333333333333,
+      "recall_at_k": 0.9625,
+      "mrr": 0.9395833333333333,
+      "mean_ms": 2.023434425,
+      "median_ms": 1.9503750000000002
+    },
+    "hybrid": {
+      "precision_at_k": 0.3333333333333333,
+      "recall_at_k": 0.8875,
+      "mrr": 0.8758333333333334,
+      "mean_ms": 2.056465525,
+      "median_ms": 2.0201875
+    }
+  },
+  "inconsistency": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8888888888888888
+  },
+  "conflicts": [
+    {
+      "contract": "hosting",
+      "predicted": [
+        [
+          "payment_deadline",
+          "C0002",
+          "C0003"
+        ]
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "contract": "courier",
+      "predicted": [
+        [
+          "termination_notice",
+          "C0002",
+          "C0003"
+        ]
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "contract": "studio",
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "contract": "licensing",
+      "predicted": [
+        [
+          "renewal",
+          "C0002",
+          "C0003"
+        ]
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "contract": "repair",
+      "predicted": [
+        [
+          "liability_limit",
+          "C0002",
+          "C0003"
+        ]
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "contract": "training",
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "contract": "storage",
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "contract": "printing",
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    }
+  ],
+  "searches": [
+    {
+      "contract": "hosting",
+      "question": 1,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0005"
+      ],
+      "ms": 0.029708,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 2,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 0.02675,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0006"
+      ],
+      "ms": 0.016,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "contract": "hosting",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0001",
+        "C0004"
+      ],
+      "ms": 0.014292,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 5,
+      "kind": "multi",
+      "mode": "keyword",
+      "ranking": [
+        "C0002",
+        "C0003",
+        "C0001",
+        "C0004"
+      ],
+      "ms": 0.017,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 1,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0005",
+        "C0003",
+        "C0006",
+        "C0002",
+        "C0001",
+        "C0004"
+      ],
+      "ms": 1.666666,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 2,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0004",
+        "C0006",
+        "C0003",
+        "C0002",
+        "C0001",
+        "C0005"
+      ],
+      "ms": 2.066834,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0006",
+        "C0003",
+        "C0002",
+        "C0004",
+        "C0005",
+        "C0001"
+      ],
+      "ms": 2.209708,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0001",
+        "C0005",
+        "C0004",
+        "C0006"
+      ],
+      "ms": 2.08525,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 5,
+      "kind": "multi",
+      "mode": "semantic",
+      "ranking": [
+        "C0003",
+        "C0002",
+        "C0006",
+        "C0005",
+        "C0004"
+      ],
+      "ms": 2.438292,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 1,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0005",
+        "C0003",
+        "C0006",
+        "C0002",
+        "C0001",
+        "C0004"
+      ],
+      "ms": 1.893292,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 2,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0002",
+        "C0003",
+        "C0006",
+        "C0001",
+        "C0005"
+      ],
+      "ms": 2.361167,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0006",
+        "C0004",
+        "C0003",
+        "C0002",
+        "C0005",
+        "C0001"
+      ],
+      "ms": 2.290958,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0001",
+        "C0004",
+        "C0005",
+        "C0006"
+      ],
+      "ms": 2.038958,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "hosting",
+      "question": 5,
+      "kind": "multi",
+      "mode": "hybrid",
+      "ranking": [
+        "C0002",
+        "C0003",
+        "C0004",
+        "C0001",
+        "C0006",
+        "C0005"
+      ],
+      "ms": 2.2815,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "courier",
+      "question": 1,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0001",
+        "C0003",
+        "C0006",
+        "C0005"
+      ],
+      "ms": 0.027166,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "courier",
+      "question": 2,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0005"
+      ],
+      "ms": 0.016458,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "courier",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0005",
+        "C0006",
+        "C0004",
+        "C0003"
+      ],
+      "ms": 0.016,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "contract": "courier",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0005",
+        "C0006",
+        "C0004",
+        "C0003"
+      ],
+      "ms": 0.013625,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0
+    },
+    {
+      "contract": "courier",
+      "question": 5,
+      "kind": "multi",
+      "mode": "keyword",
+      "ranking": [
+        "C0003",
+        "C0004",
+        "C0006",
+        "C0005"
+      ],
+      "ms": 0.037292,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "rr": 1.0
+    },
+    {
+      "contract": "courier",
+      "question": 1,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0001",
+        "C0003",
+        "C0002",
+        "C0006"
+      ],
+      "ms": 2.252042,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "courier",
+      "question": 2,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0005",
+        "C0004",
+        "C0001",
+        "C0006",
+        "C0003",
+        "C0002"
+      ],
+      "ms": 1.988458,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "courier",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0006",
+        "C0005",
+        "C0004",
+        "C0003",
+        "C0002",
+        "C0001"
+      ],
+      "ms": 2.439042,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "courier",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0005",
+        "C0006",
+        "C0004",
+        "C0001",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 2.069459,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0.25
+    },
+    {
+      "contract": "courier",
+      "question": 5,
+      "kind": "multi",
+      "mode": "semantic",
+      "ranking": [
+        "C0003",
+        "C0006",
+        "C0002",
+        "C0005",
+        "C0004",
+        "C0001"
+      ],
+      "ms": 4.305375,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "courier",
+      "question": 1,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0001",
+        "C0005",
+        "C0003",
+        "C0006",
+        "C0002"
+      ],
+      "ms": 2.158875,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "courier",
+      "question": 2,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0005",
+        "C0004",
+        "C0001",
+        "C0006",
+        "C0003",
+        "C0002"
+      ],
+      "ms": 2.409375,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "courier",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0005",
+        "C0006",
+        "C0004",
+        "C0003",
+        "C0002",
+        "C0001"
+      ],
+      "ms": 2.361292,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "contract": "courier",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0005",
+        "C0006",
+        "C0004",
+        "C0003",
+        "C0001",
+        "C0002"
+      ],
+      "ms": 1.842208,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0.2
+    },
+    {
+      "contract": "courier",
+      "question": 5,
+      "kind": "multi",
+      "mode": "hybrid",
+      "ranking": [
+        "C0003",
+        "C0006",
+        "C0004",
+        "C0005",
+        "C0002",
+        "C0001"
+      ],
+      "ms": 3.264833,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 1,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0006",
+        "C0001"
+      ],
+      "ms": 0.028792,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 2,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0003"
+      ],
+      "ms": 0.013459,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0001",
+        "C0006"
+      ],
+      "ms": 0.012875,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0
+    },
+    {
+      "contract": "studio",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [],
+      "ms": 0.00925,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0
+    },
+    {
+      "contract": "studio",
+      "question": 5,
+      "kind": "multi",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0001",
+        "C0006"
+      ],
+      "ms": 0.0495,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0
+    },
+    {
+      "contract": "studio",
+      "question": 1,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0004",
+        "C0006",
+        "C0005",
+        "C0001"
+      ],
+      "ms": 1.877208,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 2,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0003",
+        "C0002",
+        "C0006",
+        "C0005",
+        "C0004"
+      ],
+      "ms": 1.768208,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0005",
+        "C0003",
+        "C0006",
+        "C0002",
+        "C0004"
+      ],
+      "ms": 2.306791,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0006",
+        "C0004",
+        "C0005",
+        "C0003",
+        "C0002",
+        "C0001"
+      ],
+      "ms": 1.926,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 5,
+      "kind": "multi",
+      "mode": "semantic",
+      "ranking": [
+        "C0002",
+        "C0005",
+        "C0003",
+        "C0004",
+        "C0006",
+        "C0001"
+      ],
+      "ms": 2.383417,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 1,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0006",
+        "C0001",
+        "C0005"
+      ],
+      "ms": 1.955292,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 2,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0003",
+        "C0002",
+        "C0006",
+        "C0005",
+        "C0004"
+      ],
+      "ms": 2.037334,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0006",
+        "C0001",
+        "C0005",
+        "C0003",
+        "C0002",
+        "C0004"
+      ],
+      "ms": 2.274541,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.3333333333333333
+    },
+    {
+      "contract": "studio",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0006",
+        "C0004",
+        "C0005",
+        "C0003",
+        "C0002",
+        "C0001"
+      ],
+      "ms": 1.980333,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "studio",
+      "question": 5,
+      "kind": "multi",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0001",
+        "C0006",
+        "C0002",
+        "C0005",
+        "C0003"
+      ],
+      "ms": 2.570167,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0.25
+    },
+    {
+      "contract": "licensing",
+      "question": 1,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0005"
+      ],
+      "ms": 0.021917,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 2,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0005"
+      ],
+      "ms": 0.016708,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0006"
+      ],
+      "ms": 0.015167,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.3333333333333333
+    },
+    {
+      "contract": "licensing",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0001",
+        "C0003"
+      ],
+      "ms": 0.012791,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 5,
+      "kind": "multi",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0006"
+      ],
+      "ms": 0.012083,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0
+    },
+    {
+      "contract": "licensing",
+      "question": 1,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0004",
+        "C0003",
+        "C0006",
+        "C0002",
+        "C0005",
+        "C0001"
+      ],
+      "ms": 1.949375,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 2,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0005",
+        "C0003",
+        "C0001",
+        "C0002",
+        "C0006",
+        "C0004"
+      ],
+      "ms": 1.641708,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0006",
+        "C0003",
+        "C0002",
+        "C0004",
+        "C0005",
+        "C0001"
+      ],
+      "ms": 2.420084,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0001",
+        "C0005",
+        "C0006",
+        "C0004",
+        "C0003",
+        "C0002"
+      ],
+      "ms": 1.663042,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 5,
+      "kind": "multi",
+      "mode": "semantic",
+      "ranking": [
+        "C0004",
+        "C0002",
+        "C0003",
+        "C0001",
+        "C0006",
+        "C0005"
+      ],
+      "ms": 2.007667,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "contract": "licensing",
+      "question": 1,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0003",
+        "C0006",
+        "C0002",
+        "C0001"
+      ],
+      "ms": 2.021916,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 2,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0005",
+        "C0003",
+        "C0001",
+        "C0002",
+        "C0006",
+        "C0004"
+      ],
+      "ms": 2.089125,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0006",
+        "C0004",
+        "C0005",
+        "C0003",
+        "C0002",
+        "C0001"
+      ],
+      "ms": 2.505958,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0001",
+        "C0003",
+        "C0005",
+        "C0006",
+        "C0004",
+        "C0002"
+      ],
+      "ms": 1.694667,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "licensing",
+      "question": 5,
+      "kind": "multi",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0006",
+        "C0002",
+        "C0003",
+        "C0001"
+      ],
+      "ms": 2.19975,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0.25
+    },
+    {
+      "contract": "repair",
+      "question": 1,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0006",
+        "C0002"
+      ],
+      "ms": 0.023875,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 2,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0005"
+      ],
+      "ms": 0.015791,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 0.013416,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "contract": "repair",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0001"
+      ],
+      "ms": 0.01075,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 5,
+      "kind": "multi",
+      "mode": "keyword",
+      "ranking": [
+        "C0002",
+        "C0004",
+        "C0005",
+        "C0003"
+      ],
+      "ms": 0.015625,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 1,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0006",
+        "C0005",
+        "C0004",
+        "C0002",
+        "C0001",
+        "C0003"
+      ],
+      "ms": 1.966667,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 2,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0001",
+        "C0002",
+        "C0003",
+        "C0006"
+      ],
+      "ms": 1.806,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0005",
+        "C0004",
+        "C0006",
+        "C0002",
+        "C0001",
+        "C0003"
+      ],
+      "ms": 1.77675,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0001",
+        "C0005",
+        "C0004",
+        "C0006",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 1.541125,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 5,
+      "kind": "multi",
+      "mode": "semantic",
+      "ranking": [
+        "C0006",
+        "C0005",
+        "C0002",
+        "C0003",
+        "C0004",
+        "C0001"
+      ],
+      "ms": 2.03275,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "rr": 0.3333333333333333
+    },
+    {
+      "contract": "repair",
+      "question": 1,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0006",
+        "C0002",
+        "C0005",
+        "C0004",
+        "C0001",
+        "C0003"
+      ],
+      "ms": 1.880208,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 2,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0001",
+        "C0002",
+        "C0003",
+        "C0006"
+      ],
+      "ms": 1.927042,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0002",
+        "C0003",
+        "C0006",
+        "C0001"
+      ],
+      "ms": 1.806708,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "contract": "repair",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0001",
+        "C0005",
+        "C0004",
+        "C0006",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 1.529625,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "repair",
+      "question": 5,
+      "kind": "multi",
+      "mode": "hybrid",
+      "ranking": [
+        "C0002",
+        "C0005",
+        "C0004",
+        "C0003",
+        "C0006",
+        "C0001"
+      ],
+      "ms": 2.098541,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 1,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0003",
+        "C0002"
+      ],
+      "ms": 0.021875,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 2,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0006",
+        "C0005",
+        "C0004"
+      ],
+      "ms": 0.016708,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [],
+      "ms": 0.008458,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0
+    },
+    {
+      "contract": "training",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0003",
+        "C0006"
+      ],
+      "ms": 0.012167,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 5,
+      "kind": "multi",
+      "mode": "keyword",
+      "ranking": [
+        "C0003",
+        "C0002",
+        "C0001"
+      ],
+      "ms": 0.015166,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 1,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0004",
+        "C0006",
+        "C0002",
+        "C0005",
+        "C0003",
+        "C0001"
+      ],
+      "ms": 1.723875,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 2,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0006",
+        "C0004",
+        "C0003",
+        "C0002",
+        "C0005"
+      ],
+      "ms": 1.759375,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0005",
+        "C0004",
+        "C0006",
+        "C0003",
+        "C0002",
+        "C0001"
+      ],
+      "ms": 1.7305,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0003",
+        "C0002",
+        "C0001",
+        "C0006",
+        "C0004",
+        "C0005"
+      ],
+      "ms": 1.9235,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 5,
+      "kind": "multi",
+      "mode": "semantic",
+      "ranking": [
+        "C0003",
+        "C0002",
+        "C0006",
+        "C0004",
+        "C0001"
+      ],
+      "ms": 1.803875,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 1,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0002",
+        "C0003",
+        "C0006",
+        "C0005",
+        "C0001"
+      ],
+      "ms": 1.603917,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 2,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0006",
+        "C0004",
+        "C0005",
+        "C0003",
+        "C0002"
+      ],
+      "ms": 1.669208,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0005",
+        "C0004",
+        "C0006",
+        "C0003",
+        "C0002",
+        "C0001"
+      ],
+      "ms": 1.873042,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0003",
+        "C0006",
+        "C0002",
+        "C0001",
+        "C0004",
+        "C0005"
+      ],
+      "ms": 2.072666,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "training",
+      "question": 5,
+      "kind": "multi",
+      "mode": "hybrid",
+      "ranking": [
+        "C0003",
+        "C0002",
+        "C0001",
+        "C0006",
+        "C0004"
+      ],
+      "ms": 1.935583,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 1,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0005",
+        "C0004"
+      ],
+      "ms": 0.02,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 2,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0006"
+      ],
+      "ms": 0.015834,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0005"
+      ],
+      "ms": 0.01175,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0001"
+      ],
+      "ms": 0.010375,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 5,
+      "kind": "multi",
+      "mode": "keyword",
+      "ranking": [
+        "C0002",
+        "C0003",
+        "C0004"
+      ],
+      "ms": 0.019167,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 1,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0005",
+        "C0004",
+        "C0002",
+        "C0003",
+        "C0006",
+        "C0001"
+      ],
+      "ms": 1.759834,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 2,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0006",
+        "C0004",
+        "C0005",
+        "C0001",
+        "C0003",
+        "C0002"
+      ],
+      "ms": 1.826375,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0006",
+        "C0003",
+        "C0002"
+      ],
+      "ms": 2.088291,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0001",
+        "C0006",
+        "C0005",
+        "C0004",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 1.694792,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 5,
+      "kind": "multi",
+      "mode": "semantic",
+      "ranking": [
+        "C0002",
+        "C0003",
+        "C0005",
+        "C0004",
+        "C0001",
+        "C0006"
+      ],
+      "ms": 2.280167,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 1,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0005",
+        "C0004",
+        "C0002",
+        "C0003",
+        "C0006",
+        "C0001"
+      ],
+      "ms": 2.021125,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 2,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0006",
+        "C0004",
+        "C0005",
+        "C0001",
+        "C0003",
+        "C0002"
+      ],
+      "ms": 1.88825,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0006",
+        "C0003",
+        "C0002"
+      ],
+      "ms": 2.01925,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0001",
+        "C0006",
+        "C0005",
+        "C0004",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 1.936,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "storage",
+      "question": 5,
+      "kind": "multi",
+      "mode": "hybrid",
+      "ranking": [
+        "C0002",
+        "C0003",
+        "C0004",
+        "C0005",
+        "C0001",
+        "C0006"
+      ],
+      "ms": 2.307166,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 1,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0004"
+      ],
+      "ms": 0.02325,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 2,
+      "kind": "direct",
+      "mode": "keyword",
+      "ranking": [
+        "C0005"
+      ],
+      "ms": 0.013459,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0006",
+        "C0004",
+        "C0005",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 0.015209,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "keyword",
+      "ranking": [
+        "C0001"
+      ],
+      "ms": 0.01025,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 5,
+      "kind": "multi",
+      "mode": "keyword",
+      "ranking": [
+        "C0004",
+        "C0005",
+        "C0006",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 0.013125,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0.25
+    },
+    {
+      "contract": "printing",
+      "question": 1,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0004",
+        "C0001",
+        "C0005",
+        "C0002",
+        "C0006",
+        "C0003"
+      ],
+      "ms": 2.0535,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 2,
+      "kind": "direct",
+      "mode": "semantic",
+      "ranking": [
+        "C0005",
+        "C0004",
+        "C0002",
+        "C0003",
+        "C0001",
+        "C0006"
+      ],
+      "ms": 1.675,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0004",
+        "C0006",
+        "C0005",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 1.951375,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "contract": "printing",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "semantic",
+      "ranking": [
+        "C0001",
+        "C0005",
+        "C0004",
+        "C0006",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 1.675958,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 5,
+      "kind": "multi",
+      "mode": "semantic",
+      "ranking": [
+        "C0003",
+        "C0002",
+        "C0005",
+        "C0006",
+        "C0004",
+        "C0001"
+      ],
+      "ms": 2.403042,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 1,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0001",
+        "C0005",
+        "C0002",
+        "C0006",
+        "C0003"
+      ],
+      "ms": 1.947791,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 2,
+      "kind": "direct",
+      "mode": "hybrid",
+      "ranking": [
+        "C0005",
+        "C0004",
+        "C0002",
+        "C0003",
+        "C0001",
+        "C0006"
+      ],
+      "ms": 1.551708,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 3,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0004",
+        "C0006",
+        "C0005",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 1.771708,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "contract": "printing",
+      "question": 4,
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "ranking": [
+        "C0001",
+        "C0005",
+        "C0004",
+        "C0006",
+        "C0002",
+        "C0003"
+      ],
+      "ms": 1.6825,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "contract": "printing",
+      "question": 5,
+      "kind": "multi",
+      "mode": "hybrid",
+      "ranking": [
+        "C0005",
+        "C0003",
+        "C0004",
+        "C0002",
+        "C0006",
+        "C0001"
+      ],
+      "ms": 2.505042,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "rr": 0.5
+    }
+  ],
+  "split": "dev",
+  "label_status": "Synthetic; human review required",
+  "python": "3.14.11",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "numpy": "2.4.2",
+    "onnxruntime": "1.24.4",
+    "tokenizers": "0.22.2",
+    "pypdf": "6.21.4"
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "sha256": {
+    "dev.json": "4e25af93f64ad7e7d10e86ed1fe360911399096b29a70753f32e82085774895a",
+    "model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "clauses.py": "7017ed7f617ceab38e8583debf83effe72d7e2f0477d36b5f04cfeece292ad5f",
+    "embeddings.py": "e925d7805f95288a2c6f7db897e1dd915dacb3a68208e69620e949ca0c8cfea6",
+    "evaluation.py": "83c4736c60a994522ff42987f8bf74cbbc8d1c49c18083c84ee95558b6933c04",
+    "extract.py": "a86faef19622a7d7178a706e50e72491fee28ad0dcc85c3eedb8d3e19a95dd19",
+    "inconsistencies.py": "263ef5b5177d3c76ea7f670a15339751e1903048079138396b3666a87ce941d2",
+    "llm_client.py": "6255fce7679e5b8d133c7ebb040f6537b36ae5c2131e159732d3512c431a6eaa",
+    "pipeline.py": "789260269fcab5e8829dc56a67c859b64c22888235aa05cdf1c4daa5aac80cd4",
+    "retrieval.py": "ae81d5de516fd734c1dac384c2e355aff7aa6e012f8ad6316148199f7ae697da",
+    "risks.py": "5383dddceffaaa84bfc80897fab1bfd3a6f416ff10cb26a6fbc611a64ffd3b42"
+  }
+}

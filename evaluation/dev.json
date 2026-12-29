@@ -1,0 +1,497 @@
+{
+  "label_status": "Synthetic; human review required",
+  "contracts": [
+    {
+      "id": "hosting",
+      "clauses": [
+        "Cedar provides managed web hosting to Pine.",
+        "The client shall pay invoices within 14 days of receipt.",
+        "The client shall pay invoices within 30 days of receipt.",
+        "The provider's liability is limited to $50.",
+        "Backups run nightly at midnight.",
+        "Late payments incur a fee of 8% per month."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "When do backups run?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "What is the provider's liability limit?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "What happens if a bill is overdue?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Who keeps Pine's website online?",
+          "relevant": [
+            "C0001"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "What deadlines apply to invoices after receipt?",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "clause": "C0004",
+          "category": "liability",
+          "severity": "high",
+          "reason": "Nominal cap"
+        },
+        {
+          "clause": "C0006",
+          "category": "payment",
+          "severity": "high",
+          "reason": "Steep recurring charge"
+        }
+      ],
+      "conflicts": [
+        [
+          "payment_deadline",
+          "C0002",
+          "C0003"
+        ]
+      ]
+    },
+    {
+      "id": "courier",
+      "clauses": [
+        "Maple delivers parcels for Slate across Bristol.",
+        "Either party may terminate this agreement with 30 days written notice.",
+        "The client must give 60 days written notice to terminate this agreement.",
+        "The driver must scan each parcel at collection.",
+        "The customer receives proof of delivery by email.",
+        "The client indemnifies the provider for all losses including provider negligence."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "When must the driver scan parcels?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "How is proof of delivery sent?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Who absorbs damage caused by the carrier's own carelessness?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Which city is covered by the service?",
+          "relevant": [
+            "C0001"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "How much warning must the client give to end the deal?",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "clause": "C0006",
+          "category": "indemnity",
+          "severity": "high",
+          "reason": "Covers provider negligence"
+        }
+      ],
+      "conflicts": [
+        [
+          "termination_notice",
+          "C0002",
+          "C0003"
+        ]
+      ]
+    },
+    {
+      "id": "studio",
+      "clauses": [
+        "Iris produces product photographs for Vale.",
+        "The client must pay invoices within 21 days of receipt.",
+        "The client must pay rent within 7 days of receipt.",
+        "The studio supplies edited images as TIFF files.",
+        "The client may request two revisions without charge.",
+        "Both parties protect unpublished images for six months."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "What format is used for edited images?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "When is rent due?",
+          "relevant": [
+            "C0003"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "How often can I ask for free changes?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "How long are unreleased pictures kept private?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "Compare deadlines for studio space and invoiced services.",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [],
+      "conflicts": []
+    },
+    {
+      "id": "licensing",
+      "clauses": [
+        "Juniper licenses inventory software to Port.",
+        "This agreement renews automatically for successive 2-year terms.",
+        "This agreement does not renew automatically.",
+        "The license permits ten named users.",
+        "Security updates are included in the annual price.",
+        "The client accepts unlimited liability for data loss."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "How many named users are permitted?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "Are security updates included?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Is there a ceiling on what the customer owes if records disappear?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "What does Juniper supply?",
+          "relevant": [
+            "C0001"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "Will the licence roll over on its own?",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "clause": "C0002",
+          "category": "automatic",
+          "severity": "renewal",
+          "reason": "medium Long rollover"
+        },
+        {
+          "clause": "C0006",
+          "category": "liability",
+          "severity": "high",
+          "reason": "Uncapped data exposure"
+        }
+      ],
+      "conflicts": [
+        [
+          "renewal",
+          "C0002",
+          "C0003"
+        ]
+      ]
+    },
+    {
+      "id": "repair",
+      "clauses": [
+        "Orchid repairs industrial pumps for Coast.",
+        "The provider's liability is limited to £500.",
+        "The provider's liability is capped at £2000.",
+        "The client must isolate power before repair.",
+        "The provider must inspect seals after repair.",
+        "Replacement parts carry a twelve month warranty."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "What warranty applies to replacement parts?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "Who must isolate power?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "What check follows completion of the work?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Which equipment does Orchid service?",
+          "relevant": [
+            "C0001"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "What financial ceilings apply to the repair company?",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "clause": "C0002",
+          "category": "liability",
+          "severity": "medium",
+          "reason": "Low cap for industrial damage"
+        }
+      ],
+      "conflicts": [
+        [
+          "liability_limit",
+          "C0002",
+          "C0003"
+        ]
+      ]
+    },
+    {
+      "id": "training",
+      "clauses": [
+        "Atlas runs safety workshops for Fern.",
+        "Either party may terminate this agreement with 45 days written notice.",
+        "The client may terminate immediately for material breach.",
+        "Attendance is limited to twenty delegates.",
+        "Course materials are provided in accessible digital formats.",
+        "The provider deletes attendance records after ninety days."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "How many delegates may attend?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "When are attendance records deleted?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Can participants get electronic handouts?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "What if the supplier seriously violates the deal?",
+          "relevant": [
+            "C0003"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "Compare ordinary cancellation with ending for breach.",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [],
+      "conflicts": []
+    },
+    {
+      "id": "storage",
+      "clauses": [
+        "Elm stores archived paper records for Lake.",
+        "Invoices must be settled within 10 days after delivery.",
+        "Invoices must be settled within 20 days after delivery.",
+        "The client must keep all information confidential forever.",
+        "The provider retrieves boxes within two business days.",
+        "Storage rooms are monitored for humidity."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "When does the provider retrieve boxes?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "What is monitored in storage rooms?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Does the duty of secrecy ever expire?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "What physical items does Elm hold?",
+          "relevant": [
+            "C0001"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "How soon after delivery must bills be settled?",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "clause": "C0004",
+          "category": "confidentiality",
+          "severity": "high",
+          "reason": "Perpetual unrestricted duty"
+        }
+      ],
+      "conflicts": [
+        [
+          "payment_deadline",
+          "C0002",
+          "C0003"
+        ]
+      ]
+    },
+    {
+      "id": "printing",
+      "clauses": [
+        "Birch prints catalogues for Dune.",
+        "The client must pay invoices within 30 days of receipt.",
+        "The provider must pay invoices within 15 days of receipt.",
+        "The client approves colour proofs before printing.",
+        "The provider ships finished copies by insured freight.",
+        "The provider may terminate without notice for convenience."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "Who approves colour proofs?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "How are finished copies shipped?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Can the printer walk away without warning?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "What does Dune order?",
+          "relevant": [
+            "C0001"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "How do the two parties' invoice deadlines differ?",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "clause": "C0006",
+          "category": "termination",
+          "severity": "high",
+          "reason": "Unilateral immediate exit"
+        }
+      ],
+      "conflicts": []
+    }
+  ]
+}

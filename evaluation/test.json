@@ -1,0 +1,235 @@
+{
+  "label_status": "Synthetic; human review required",
+  "contracts": [
+    {
+      "id": "gardening",
+      "clauses": [
+        "Oak maintains gardens for Vista.",
+        "The provider must mow lawns weekly.",
+        "The client supplies water for irrigation.",
+        "Either party may terminate this agreement with 20 days notice.",
+        "The client may terminate this agreement with 40 days notice.",
+        "The client indemnifies the provider against every third party claim."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "How often are lawns mown?",
+          "relevant": [
+            "C0002"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "Who supplies water?",
+          "relevant": [
+            "C0003"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Who bears outside claims against the gardener?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "What outdoor work is covered?",
+          "relevant": [
+            "C0001"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "What notice must Vista as client give to cancel?",
+          "relevant": [
+            "C0004",
+            "C0005"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "clause": "C0006",
+          "category": "indemnity",
+          "severity": "high",
+          "reason": "Unrestricted third party claims"
+        }
+      ],
+      "conflicts": [
+        [
+          "termination_notice",
+          "C0004",
+          "C0005"
+        ]
+      ]
+    },
+    {
+      "id": "translation",
+      "clauses": [
+        "Moss translates technical manuals for Ash.",
+        "The supplier's liability is capped at $500 per claim.",
+        "The supplier's liability is capped at $5000 in aggregate.",
+        "The first draft is delivered in ten working days.",
+        "The client returns corrections within one week.",
+        "The supplier removes source documents after acceptance."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "When is the first draft delivered?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "Who returns corrections?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "What happens to originals once work is approved?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "What kind of writing is converted into another language?",
+          "relevant": [
+            "C0001"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "Compare the individual and total damages ceilings.",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [],
+      "conflicts": []
+    },
+    {
+      "id": "analytics",
+      "clauses": [
+        "Nova provides sales dashboards to Quartz.",
+        "Payment is due within 15 days.",
+        "Payment is due within 45 days.",
+        "The service renews for three years unless cancelled six months in advance.",
+        "Reports refresh hourly.",
+        "Users sign in with a security key."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "How often do reports refresh?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "What is used to sign in?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "How early must the customer act to prevent an extension?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "What does Quartz use to track revenue?",
+          "relevant": [
+            "C0001"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "Which payment windows are stated?",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "clause": "C0004",
+          "category": "automatic",
+          "severity": "renewal",
+          "reason": "high Extended lock-in and early cutoff"
+        }
+      ],
+      "conflicts": [
+        [
+          "payment_deadline",
+          "C0002",
+          "C0003"
+        ]
+      ]
+    },
+    {
+      "id": "catering",
+      "clauses": [
+        "Pear supplies weekday lunches to Finch.",
+        "The client must pay invoices within 7 days of delivery.",
+        "The client must pay invoices within 14 days of receipt.",
+        "Menus identify allergens in bold type.",
+        "The provider substitutes seasonal vegetables with approval.",
+        "The client submits final headcounts on Friday."
+      ],
+      "questions": [
+        {
+          "kind": "direct",
+          "question": "How are allergens identified?",
+          "relevant": [
+            "C0004"
+          ]
+        },
+        {
+          "kind": "direct",
+          "question": "When are final headcounts submitted?",
+          "relevant": [
+            "C0006"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Can the cook swap produce without permission?",
+          "relevant": [
+            "C0005"
+          ]
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Which meals are included?",
+          "relevant": [
+            "C0001"
+          ]
+        },
+        {
+          "kind": "multi",
+          "question": "How do payment deadlines depend on the starting event?",
+          "relevant": [
+            "C0002",
+            "C0003"
+          ]
+        }
+      ],
+      "risks": [],
+      "conflicts": []
+    }
+  ]
+}

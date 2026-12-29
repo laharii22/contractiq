@@ -199,3 +199,65 @@ C0006. This small check does not establish performance on other contracts.
 Retrieval may omit important exceptions or return weak matches. Check model
 citations against the returned context. No automated answer verification is
 performed. Keep `analyse_pdf` and `detect_pdf_risks` as full-document baselines.
+
+## Offline evaluation
+
+**All labels are synthetic and require human review.** They are provisional
+evaluation targets, including the risk severities. They were written before
+running the benchmark. See [development contracts](evaluation/dev.json),
+[held-out contracts](evaluation/test.json) and the
+[saved development run](evaluation/dev-results.json).
+
+With the local retrieval dependencies and model above, run from the repository root:
+
+```sh
+PYTHONPATH=src .venv/bin/python -m contractiq.evaluation --split dev --k 3 --output /tmp/contractiq-dev.json
+```
+
+The default output is `evaluation/<split>-results.json`. Use a separate output
+path to preserve an earlier run. The CLI uses no Claude calls. It records
+package versions, platform, SHA-256 hashes of inputs, source and model files,
+predictions, full returned rankings and timings. Question numbers are one-based
+within each contract. Timings vary by hardware and system load.
+
+### Dataset and scoring
+
+Each contract has six ordered clauses. The runner renders two actual PDF
+pages of three numbered clauses each in a temporary directory. It checks
+extracted text against the authored clauses before scoring. IDs C0001 through
+C0006 refer to document order. Questions search only their own contract.
+Each has two direct questions, two paraphrases and one two-clause question.
+Eight contracts (40 questions) form development. Four separate contracts
+(20 questions) are reserved for a future frozen-system run with `--split test`.
+Do not use that split for tuning. The automated suite checks its schema and
+IDs only. Risk labels link category, severity and rationale to source clauses.
+No model risk predictions are scored in this offline evaluation.
+
+For each query, precision divides relevant top-K hits by K even if fewer
+results return. Recall divides those hits by all labelled relevant clauses.
+Reciprocal rank is 1 divided by the first relevant rank in the full returned
+list, or zero for a miss. Average each measure across questions. At K=3,
+perfect retrieval here gives precision 0.40 because most questions have just
+one relevant clause. Latency measures one full-ranking search per question
+after a warm-up per mode and document, including query embedding where used.
+PDF processing, index construction, model loading and initial clause embedding
+are excluded. No latency claims are made for production-scale documents.
+
+Inconsistency matches require the same contract, category and unordered pair
+of clause IDs. Deduplicate within each document, then sum TP, FP and FN across
+documents. Precision = TP/(TP+FP), recall = TP/(TP+FN), and
+F1 = 2TP/(2TP+FP+FN). Zero denominators score zero.
+
+### Development results (K=3)
+
+| Search | Precision@3 | Recall@3 | MRR | Mean ms |
+|---|---:|---:|---:|---:|
+| BM25 | 0.3000 | 0.8000 | 0.7771 | 0.018 |
+| Local MiniLM | 0.3833 | 0.9625 | 0.9396 | 2.023 |
+| Hybrid RRF | 0.3333 | 0.8875 | 0.8758 | 2.056 |
+
+The deterministic rules found 4 of 5 potential conflicts with zero false
+positives (precision 1.00, recall 0.80, F1 0.889). The storage contract's
+10-day versus 20-day invoice settlement deadlines were missed. Short,
+regularly formatted synthetic contracts offer limited evidence about
+performance on real agreements or unseen layouts.
