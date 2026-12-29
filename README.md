@@ -97,3 +97,34 @@ manually.
 # Next Steps
 
 Evaluate risk findings against labelled contracts and add inconsistency checks.
+
+## PDF clauses and source references
+
+Inspect the sample locally without an API call (with `src` on the Python path).
+
+```python
+from contractiq.extract import extract_pages, join_pages
+from contractiq.clauses import segment_clauses
+
+pages = extract_pages("data/samples/sample_contract.pdf")
+text = join_pages(pages)
+clauses = {c.clause_id: c for c in segment_clauses(pages)}
+```
+
+Pages are numbered from 1, including blank pages. Each clause preserves its
+source text and lists the pages containing that text. IDs such as `C0001`
+follow document order, including any preamble. They are reproducible for
+identical extraction and segmentation, and can shift after edits.
+
+For each verified finding from `detect_pdf_risks`, the application computes
+`finding.sources` locally. Each candidate has `clause_ids`, `page_numbers` and
+zero-based character offsets into the joined text. Use `text[ref.start:ref.end]`
+to recover the exact passage. One passage can cross pages or clauses.
+If `finding.ambiguous` is true, review all candidates. Their order does
+not indicate which occurrence the model meant. Plain-text risk detection
+and summarisation retain their existing interfaces.
+
+Segmentation uses line-leading numbering, section headings and blank-line
+paragraph breaks. A page break alone does not end a clause. Fragmented
+word-per-line layouts rely on explicit numbering. Unusual headings,
+headers, footers and multi-column layouts may cause incorrect boundaries.

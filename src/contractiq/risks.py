@@ -96,20 +96,30 @@ def _normalise(word: str) -> str:
     return word.replace("’", "'").replace("‘", "'")
 
 
+class EvidenceIndex:
+    """Use identical strict matching for verification and PDF references."""
+
+    def __init__(self, text: str):
+        self.spans = list(re.finditer(r"\S+", text))
+        self.words = [_normalise(span.group()) for span in self.spans]
+
+    def matches(self, evidence: str):
+        quote = _normalise(evidence).split()
+        for start, word in enumerate(self.words):
+            end = start + len(quote)
+            if quote and word == quote[0] and self.words[start:end] == quote:
+                yield self.spans[start].start(), self.spans[end - 1].end()
+
+
 def _verify_evidence(report: _ModelResponse, text: str) -> RiskReport:
     verified = []
     rejected = []
-    # Keep offsets so the returned passage retains the PDF's exact formatting.
-    spans = list(re.finditer(r"\S+", text))
-    words = [_normalise(span.group()) for span in spans]
+    evidence = EvidenceIndex(text)
     for index, risk in enumerate(report.risks, start=1):
-        quote = _normalise(risk.evidence).split()
-        for start, word in enumerate(words):
-            end = start + len(quote)
-            if quote and word == quote[0] and words[start:end] == quote:
-                source = text[spans[start].start():spans[end - 1].end()]
-                verified.append(risk.model_copy(update={"evidence": source}))
-                break
+        match = next(evidence.matches(risk.evidence), None)
+        if match:
+            start, end = match
+            verified.append(risk.model_copy(update={"evidence": text[start:end]}))
         else:
             rejected.append(RejectedFinding(
                 finding_number=index, reason="unmatched_evidence", finding=risk
