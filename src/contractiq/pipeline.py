@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field, computed_field
 
 from contractiq.clauses import pages_for_span, segment_clauses
 from contractiq.extract import extract_pages, extract_text_from_pdf, join_pages
+from contractiq.inconsistencies import PotentialInconsistency, detect_inconsistencies
 from contractiq.llm_client import analyse_contract
 from contractiq.risks import EvidenceIndex, RiskFinding, RiskReport, detect_risks
 
@@ -55,3 +56,8 @@ def detect_pdf_risks(pdf_path: str) -> PdfRiskReport:
         ]
         findings.append(PdfFinding(**risk.model_dump(), sources=sources))
     return PdfRiskReport(risks=findings, rejected_findings=report.rejected_findings)
+
+
+def detect_pdf_inconsistencies(pdf_path: str) -> list[PotentialInconsistency]:
+    """Review comparable terms locally, without requesting AI analysis."""
+    return detect_inconsistencies(segment_clauses(extract_pages(pdf_path)))
